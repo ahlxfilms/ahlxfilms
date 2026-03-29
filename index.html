@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ahlxfilms — Videographer & Social Media Manager</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #080808; --white: #f0ece4; --cream: #d9d3c7;
+      --gold: #c9a84c; --grey: #141414; --grey2: #1c1c1c; --dim: #888;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: #080808; color: #f0ece4; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 300; overflow-x: hidden; }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 2.5rem 3rem; background: radial-gradient(ellipse 70% 60% at 80% 30%, #1f1508 0%, transparent 65%), #080808; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -10%; right: 20%; width: 1px; height: 120%; background: linear-gradient(to bottom, transparent, #c9a84c, transparent); opacity: 0.1; transform: rotate(10deg); }
+    nav { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+    .nav-logo { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.15em; color: #c9a84c; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: #d9d3c7; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; transition: opacity 0.2s, color 0.2s; }
+    .nav-links a:hover { opacity: 1; color: #c9a84c; }
+    .hero-body { position: relative; z-index: 1; padding: 3rem 0; }
+    .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.38em; text-transform: uppercase; color: #c9a84c; margin-bottom: 1.5rem; opacity: 0.9; }
+    .hero-name { font-size: clamp(4.5rem, 14vw, 11rem); font-weight: 900; line-height: 0.9; color: #f0ece4; letter-spacing: -0.02em; text-transform: uppercase; }
+    .hero-name .gold { color: #c9a84c; }
+    .hero-tagline { margin-top: 2rem; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: #d9d3c7; opacity: 0.4; }
+    .hero-footer { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 1; padding-top: 2rem; border-top: 1px solid rgba(201,168,76,0.12); }
+    .hero-location { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: #d9d3c7; opacity: 0.3; }
+    .hero-scroll { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: #c9a84c; opacity: 0.5; }
+    .section { padding: 5rem 3rem; }
+    .section-dark { background: #141414; }
+    .section-black { background: #080808; }
+    .section-label { font-size: 0.62rem; letter-spacing: 0.42em; text-transform: uppercase; color: #c9a84c; margin-bottom: 0.75rem; opacity: 0.85; }
+    .section-title { font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1; color: #f0ece4; margin-bottom: 2.5rem; text-transform: uppercase; letter-spacing: -0.01em; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+    .about-text p { font-size: 1rem; line-height: 1.85; color: #d9d3c7; opacity: 0.65; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .stat { border-left: 2px solid #c9a84c; padding-left: 1.2rem; }
+    .stat-num { font-size: 2.8rem; font-weight: 800; color: #c9a84c; line-height: 1; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #d9d3c7; opacity: 0.4; margin-top: 0.3rem; }
+    .work-category { margin-bottom: 4rem; }
+    .cat-header { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.5rem; }
+    .cat-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #f0ece4; white-space: nowrap; }
+    .cat-line { flex: 1; height: 1px; background: rgba(201,168,76,0.12); }
+    .reels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .reel-card { background: #1c1c1c; aspect-ratio: 9/16; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem; text-decoration: none; position: relative; overflow: hidden; transition: background 0.3s; }
+    .reel-card::before { content: '▶'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); font-size: 2.5rem; color: rgba(201,168,76,0.15); transition: color 0.3s, transform 0.3s; }
+    .reel-card:hover { background: #222; }
+    .reel-card:hover::before { color: rgba(201,168,76,0.4); transform: translate(-50%, -50%); }
+    .reel-num { font-size: 0.6rem; letter-spacing: 0.25em; color: #c9a84c; opacity: 0.6; margin-bottom: 0.3rem; }
+    .reel-title { font-size: 0.9rem; font-weight: 700; color: #f0ece4; letter-spacing: 0.05em; text-transform: uppercase; }
+    .reel-cta { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a84c; margin-top: 0.5rem; opacity: 0; transition: opacity 0.25s; }
+    .reel-card:hover .reel-cta { opacity: 1; }
+    .clients-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .client-card { background: #1c1c1c; padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.3s; }
+    .client-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: #c9a84c; transition: height 0.4s ease; }
+    .client-card:hover { background: #202020; }
+    .client-card:hover::before { height: 100%; }
+    .client-handle { font-size: 1.6rem; font-weight: 800; color: #c9a84c; letter-spacing: 0.02em; margin-bottom: 0.3rem; }
+    .client-platform { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: #d9d3c7; opacity: 0.35; margin-bottom: 1rem; }
+    .client-badge { display: inline-block; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2); color: #c9a84c; font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; padding: 0.35rem 0.8rem; margin-bottom: 1.2rem; }
+    .client-desc { font-size: 0.87rem; line-height: 1.75; color: #d9d3c7; opacity: 0.5; }
+    .client-link { display: inline-block; margin-top: 1.25rem; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a84c; text-decoration: none; opacity: 0.7; transition: opacity 0.2s; }
+    .client-link:hover { opacity: 1; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .service-card { background: #1c1c1c; padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.3s; }
+    .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: #c9a84c; transition: width 0.4s ease; }
+    .service-card:hover { background: #1e1e1e; }
+    .service-card:hover::after { width: 100%; }
+    .service-icon { font-size: 1.8rem; margin-bottom: 1.25rem; }
+    .service-name { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #f0ece4; margin-bottom: 0.75rem; }
+    .service-desc { font-size: 0.84rem; line-height: 1.7; color: #d9d3c7; opacity: 0.45; }
+    .cta { background: #141414; padding: 7rem 3rem; text-align: center; position: relative; overflow: hidden; }
+    .cta::before { content: 'AHLX'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 30vw; font-weight: 900; color: rgba(201,168,76,0.03); letter-spacing: -0.02em; pointer-events: none; white-space: nowrap; }
+    .cta-title { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 900; text-transform: uppercase; color: #f0ece4; line-height: 0.95; margin-bottom: 2.5rem; position: relative; }
+    .cta-btn { display: inline-block; background: #c9a84c; color: #080808; text-decoration: none; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; padding: 1.1rem 3rem; transition: background 0.25s, transform 0.2s; position: relative; }
+    .cta-btn:hover { background: #e0bb5a; transform: translateY(-2px); }
+    .cta-ig { display: block; margin-top: 1.5rem; font-size: 0.68rem; letter-spacing: 0.2em; color: #d9d3c7; opacity: 0.3; text-transform: uppercase; }
+    footer { background: #080808; padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(201,168,76,0.08); }
+    .footer-logo { font-size: 1rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #c9a84c; opacity: 0.5; }
+    .footer-copy { font-size: 0.62rem; letter-spacing: 0.15em; color: #d9d3c7; opacity: 0.2; text-transform: uppercase; }
+    .divider { border: none; border-top: 1px solid rgba(201,168,76,0.1); margin: 0; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; }
+    @media (max-width: 768px) {
+      .hero, .section { padding: 2rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .reels-grid { grid-template-columns: 1fr 1fr; }
+      .clients-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+      .cta { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; gap: 0.75rem; text-align: center; padding: 1.5rem; }
+    }
+    @media (max-width: 480px) { .reels-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <nav>
+      <div class="nav-logo">ahlxfilms</div>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hero-body">
+      <p class="hero-eyebrow">Videographer &amp; Social Media Manager · Las Vegas, NV</p>
+      <h1 class="hero-name">AHLX<span class="gold">FILMS</span></h1>
+      <p class="hero-tagline">Cinematic storytelling &nbsp;·&nbsp; Content creation &nbsp;·&nbsp; Brand growth</p>
+    </div>
+    <div class="hero-footer">
+      <span class="hero-location">📍 Las Vegas, Nevada</span>
+      <span class="hero-scroll">↓ Scroll</span>
+    </div>
+  </section>
+  <hr class="divider">
+  <section class="section section-dark" id="about">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">About</p>
+        <h2 class="section-title">Frames that<br>tell stories.</h2>
+        <p>I'm Alex — a 25-year-old videographer and social media manager based in Las Vegas. I craft cinematic content that stops the scroll and builds real audiences. From personal brand reels to client cinematics, every frame is intentional.</p>
+      </div>
+      <div class="stats reveal delay-2">
+        <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Retainer Clients</div></div>
+        <div class="stat"><div class="stat-num">11</div><div class="stat-label">Reels Showcased</div></div>
+        <div class="stat"><div class="stat-num">LV</div><div class="stat-label">Las Vegas Based</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Stories to Tell</div></div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
+  <section class="section section-black" id="work">
+    <p class="section-label reveal">Selected Work</p>
+    <h2 class="section-title reveal delay-1">The Reel.</h2>
+    <div class="work-category reveal">
+      <div class="cat-header"><span class="cat-title">Cinematic Work</span><div class="cat-line"></div></div>
+      <div class="reels-grid">
+        <a class="reel-card" href="https://www.instagram.com/reel/C2gm-EoLvDl/" target="_blank" rel="noopener"><div class="reel-num">01</div><div class="reel-title">Cinematic Reel</div><div class="reel-cta">Watch on IG ↗</div></a>
+        <a class="reel-card" href="https://www.instagram.com/reel/DJE1QzoJzhX/" target="_blank" rel="noopener"><div class="reel-num">02</div><div class="reel-title">Cinematic Reel</div><div class="reel-cta">Watch on IG ↗</div></a>
+        <a class="reel-card" href="https://www.instagram.com/reel/DPSwPiJDMcY/" target="_blank" rel="noopener"><div class="reel-num">03</div><div class="reel-title">Cinematic Reel</div><div class="reel-cta">Watch on IG ↗</div></a>
+      </div>
+    </div>
+    <div class="work-category reveal">
+      <div class="cat-header"><span class="cat-title">Client Cinematics</span><div class="cat-line"></div></div>
+      <div class="reels-grid">
+        <a class="reel-card" href="https://www.instagram.com/reel/DMjo6NIuzgz/" target="_blank" rel="noopener"><div class="reel-num">04</div><div class="reel-title">Client Cinematic</div><div class="reel-cta">Watch on IG ↗</div></a>
+        <a class="reel-card" href="https://www.instagram.com/reel/DL6FP1dPbA-/" target="_blank" rel="noopener"><div class="reel-num">05</div><div class="reel-title">Client Cinematic</div><div class="reel-cta">Watch on IG ↗</div></a>
+        <a class="reel-card" href="https://www.instagram.com/reel/DPWcNDCEVtt/" target="_blank" rel="noopener"><div class="reel-num">06</div><div class="reel-title">Client Cinematic</div><div class="reel-cta">Watch on IG ↗</div></a>
+        <a class="reel-card" href="https://www.instagram.com/reel/DP9iFrEkmOx/" target="_blank" rel="noopener"><div class="reel-num">07</div><div class="reel-title">Client Cinematic</div><div class="reel-cta">Watch on IG ↗</div></a>
+        <a class="reel-card" href="https://www.instagram.com/reel/DMwOWuEP6Xn/" target="_blank" rel="noopener"><div class="reel-num">08</div><div class="reel-title">Client Cinematic</div><div class="reel-cta">Watch on IG ↗</div></a>
+      </div>
+    </div>
+    <div class="work-category reveal">
+      <div class="cat-header"><span class="cat-title">Social Media — @danielcoffeen3</span><div class="cat-line"></div></div>
+      <div class="reels-grid">
+        <a class="reel-card" href="https://www.instagram.com/reel/DVG-C9uiRWM/" target="_blank" rel="noopener"><div class="reel-num">09</div><div class="reel-title">Social Content</div><div class="reel-cta">Watch on IG ↗</div></a>
+        <a class="reel-card" href="https://www.instagram.com/reel/DTf8hJ_iZ1n/" target="_blank" rel="noopener"><div class="reel-num">10</div><div class="reel-title">Social Content</div><div class="reel-cta">Watch on IG ↗</div></a>
+        <a class="reel-card" href="https://www.instagram.com/reel/DTif1fjietm/" target="_blank" rel="noopener"><div class="reel-num">11</div><div class="reel-title">Social Content</div><div class="reel-cta">Watch on IG ↗</div></a>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
+  <section class="section section-dark" id="clients">
+    <p class="section-label reveal">Clients</p>
+    <h2 class="section-title reveal delay-1">Who I work with.</h2>
+    <div class="clients-grid">
+      <div class="client-card reveal">
+        <div class="client-handle">@shainagarcia_ifbbpro</div>
+        <div class="client-platform">Instagram · YouTube</div>
+        <div class="client-badge">Retainer — YouTube</div>
+        <p class="client-desc">Managing full YouTube content pipeline for IFBB Pro athlete Shaina Garcia — filming, editing, strategy, and publishing.</p>
+        <a class="client-link" href="https://www.instagram.com/shainagarcia_ifbbpro" target="_blank" rel="noopener">View Profile ↗</a>
+      </div>
+      <div class="client-card reveal delay-1">
+        <div class="client-handle">@danielcoffeen3</div>
+        <div class="client-platform">Instagram</div>
+        <div class="client-badge">Retainer — Instagram</div>
+        <p class="client-desc">Full social media management on Instagram — content creation, editing, and consistent posting to grow his personal brand.</p>
+        <a class="client-link" href="https://www.instagram.com/danielcoffeen3" target="_blank" rel="noopener">View Profile ↗</a>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
+  <section class="section section-black" id="services">
+    <p class="section-label reveal">What I Offer</p>
+    <h2 class="section-title reveal delay-1">Services.</h2>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon">🎬</div><div class="service-name">Cinematic Video</div><p class="service-desc">High-quality cinematic production for personal brands, athletes, and businesses. Shot and edited to stop the scroll.</p></div>
+      <div class="service-card reveal delay-1"><div class="service-icon">📱</div><div class="service-name">Social Media Management</div><p class="service-desc">Full-service IG and YouTube management — strategy, content creation, editing, scheduling, and growth. Available on retainer.</p></div>
+      <div class="service-card reveal delay-2"><div class="service-icon">✂️</div><div class="service-name">Reels & Short-Form</div><p class="service-desc">Vertical-first content built for Instagram Reels and YouTube Shorts. Trendy, fast-cut, and built to grow.</p></div>
+    </div>
+  </section>
+  <hr class="divider">
+  <section class="cta" id="contact">
+    <p class="section-label reveal">Let's Work Together</p>
+    <h2 class="cta-title reveal delay-1">Ready to level<br>up your content?</h2>
+    <a class="cta-btn reveal delay-2" href="https://www.instagram.com/ahlxfilms" target="_blank" rel="noopener">DM me on Instagram</a>
+    <span class="cta-ig reveal delay-3">@ahlxfilms</span>
+  </section>
+  <footer>
+    <div class="footer-logo">ahlxfilms</div>
+    <div class="footer-copy">© 2025 ahlxfilms · Las Vegas, NV</div>
+  </footer>
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
